@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b72">
+<title>KIDS PLAY WORLD</title>
+<style>
+:root{--blue:#173b72;--yellow:#ffd166;--bg:#f4f7ff;--ink:#17233b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#173b72,#2878bd);color:white;padding:24px 16px 28px;text-align:center}
+header h1{margin:0;font-size:clamp(27px,7vw,42px)}
+header p{margin:9px 0 0}
+.topbar{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:18px;flex-wrap:wrap}
+select,input,button{font:inherit}
+select,input{border:1px solid #d7dfef;border-radius:12px;padding:11px;background:white;color:var(--ink)}
+main{max-width:1000px;margin:auto;padding:18px 14px 40px}
+.welcome{background:white;border-radius:18px;padding:18px;text-align:center;box-shadow:0 5px 18px #18345b12}
+.welcome h2{margin:0 0 8px}
+.search{width:100%;margin:16px 0}
+.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:white;border-radius:17px;padding:15px;text-align:center;box-shadow:0 4px 15px #18345b12}
+.emoji{font-size:38px;display:block;margin-bottom:7px}
+.card h3{margin:4px 0 7px;font-size:17px}
+.card p{font-size:13px;color:#61708a;min-height:32px}
+.card button,.playbtn{border:0;background:var(--blue);color:white;border-radius:11px;padding:10px 14px;cursor:pointer}
+.card button:active,.playbtn:active{transform:scale(.98)}
+.gamebox{display:none;background:white;border-radius:18px;padding:18px;margin-top:18px;box-shadow:0 5px 18px #18345b12;text-align:center}
+.gamebox.active{display:block}
+.gamebox h2{margin-top:0}
+.gamebox button{margin:5px}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:15px auto}
+.tile{font-size:28px;min-height:58px;border:0;border-radius:12px;background:#e8efff}
+.tile.revealed{background:#fff0bd}
+footer{text-align:center;color:#71809a;font-size:13px;padding:18px}
+@media(min-width:650px){.categories{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎮 KIDS PLAY WORLD</h1>
+  <p id="tagline">عالم من اللعب والتعلّم والمرح!</p>
+  <div class="topbar">
+    <label for="language" id="languageLabel">اللغة:</label>
+    <select id="language" aria-label="Language">
+      <option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option>
+    </select>
+  </div>
+</header>
+<main>
+  <section class="welcome">
+    <h2 id="welcomeTitle">مرحباً بك في عالم الألعاب!</h2>
+    <p id="welcomeText">اختر قسماً واكتشف ألعاباً ممتعة ومفيدة للأطفال من 6 إلى 15 سنة.</p>
+  </section>
+  <input class="search" id="search" type="search" placeholder="ابحث عن قسم..." aria-label="Search">
+  <section class="categories" id="categories"></section>
+
+  <section class="gamebox" id="gamebox">
+    <h2 id="gameTitle">لعبة الذاكرة</h2>
+    <p id="gameHelp">اضغط على البطاقات وابحث عن الصور المتشابهة.</p>
+    <div id="gameArea"></div>
+    <button class="playbtn" id="closeGame">العودة إلى الأقسام</button>
+  </section>
+</main>
+<footer id="footerText">KIDS PLAY WORLD — موقع تجريبي قابل للتطوير.</footer>
+<script>
+const translations={
+ar:{tagline:"عالم من اللعب والتعلّم والمرح!",language:"اللغة:",welcome:"مرحباً بك في عالم الألعاب!",intro:"اختر قسماً واكتشف ألعاباً ممتعة ومفيدة للأطفال من 6 إلى 15 سنة.",search:"ابحث عن قسم...",play:"ابدأ اللعب",back:"العودة إلى الأقسام",memory:"لعبة الذاكرة",memoryHelp:"اضغط على البطاقات وابحث عن الصور المتشابهة.",math:"تحدّي الحساب",mathHelp:"اختر الإجابة الصحيحة.",answer:"تحقق",correct:"أحسنت! إجابة صحيحة 🎉",wrong:"حاول مرة أخرى!",categories:[["🚗","السيارات والسباق","سباقات وتحديات ممتعة"],["🧩","الذكاء والألغاز","اختبر قوة تفكيرك"],["🔢","الرياضيات والحساب","تعلّم الحساب بطريقة ممتعة"],["⚽","الرياضة","كرة القدم وألعاب الحركة"],["🎨","التلوين والرسم","أطلق العنان لإبداعك"],["🐾","الحيوانات","اكتشف عالم الحيوانات"],["🚀","المغامرات","رحلات ومهمات مشوقة"],["🔤","الحروف واللغات","تعلّم كلمات جديدة"],["👗","الأزياء والتصميم","ألوان وأفكار جميلة"],["🎮","ألعاب متنوعة","المزيد من المرح"]],footer:"KIDS PLAY WORLD — موقع تجريبي قابل للتطوير."},
+fr:{tagline:"Jouer, apprendre et s'amuser !",language:"Langue :",welcome:"Bienvenue dans le monde des jeux !",intro:"Choisis une catégorie et découvre des jeux amusants pour les enfants de 6 à 15 ans.",search:"Rechercher une catégorie...",play:"Jouer",back:"Retour aux catégories",memory:"Jeu de mémoire",memoryHelp:"Trouve les paires d'images identiques.",math:"Défi de calcul",mathHelp:"Choisis la bonne réponse.",answer:"Vérifier",correct:"Bravo ! Bonne réponse 🎉",wrong:"Essaie encore !",categories:[["🚗","Voitures et course","Courses et défis amusants"],["🧩","Logique et puzzles","Teste ta réflexion"],["🔢","Mathématiques","Apprendre en s'amusant"],["⚽","Sports","Football et jeux actifs"],["🎨","Dessin et coloriage","Libère ta créativité"],["🐾","Animaux","Découvre les animaux"],["🚀","Aventures","Missions passionnantes"],["🔤","Lettres et langues","Apprends de nouveaux mots"],["👗","Mode et design","Couleurs et créativité"],["🎮","Jeux variés","Encore plus de plaisir"]],footer:"KIDS PLAY WORLD — Démo évolutive."},
+en:{tagline:"Play, learn and have fun!",language:"Language:",welcome:"Welcome to the world of games!",intro:"Choose a category and discover fun games for children aged 6 to 15.",search:"Search categories...",play:"Play now",back:"Back to categories",memory:"Memory game",memoryHelp:"Tap the cards and find matching pictures.",math:"Math challenge",mathHelp:"Choose the correct answer.",answer:"Check",correct:"Great job! Correct answer 🎉",wrong:"Try again!",categories:[["🚗","Cars & racing","Fun races and challenges"],["🧩","Puzzles & logic","Test your thinking skills"],["🔢","Math games","Learn maths through play"],["⚽","Sports","Football and active games"],["🎨","Drawing & coloring","Unleash your creativity"],["🐾","Animals","Discover the animal world"],["🚀","Adventures","Exciting missions"],["🔤","Letters & languages","Learn new words"],["👗","Fashion & design","Colors and creativity"],["🎮","More games","Even more fun"]],footer:"KIDS PLAY WORLD — A demo you can expand."}
+};
+let lang="ar";
+const $=id=>document.getElementById(id);
+function render(){
+ const t=translations[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ $("tagline").textContent=t.tagline;$("languageLabel").textContent=t.language;$("welcomeTitle").textContent=t.welcome;$("welcomeText").textContent=t.intro;$("search").placeholder=t.search;$("closeGame").textContent=t.back;$("footerText").textContent=t.footer;
+ $("categories").innerHTML="";
+ t.categories.forEach((c,i)=>{const el=document.createElement("article");el.className="card";el.dataset.search=(c[1]+" "+c[2]).toLowerCase();el.innerHTML=`<span class="emoji">${c[0]}</span><h3>${c[1]}</h3><p>${c[2]}</p><button type="button">${t.play}</button>`;el.querySelector("button").addEventListener("click",()=>openGame(i));$("categories").appendChild(el)});
+}
+function openGame(index){
+ const t=translations[lang];$("gamebox").classList.add("active");$("gameArea").innerHTML="";
+ if(index===1){$("gameTitle").textContent=t.memory;$("gameHelp").textContent=t.memoryHelp;startMemory();}
+ else if(index===2){$("gameTitle").textContent=t.math;$("gameHelp").textContent=t.mathHelp;startMath();}
+ else {$("gameTitle").textContent=translations[lang].categories[index][1];$("gameHelp").textContent=lang==="ar"?"هذا القسم جاهز لإضافة ألعاب جديدة في الخطوات القادمة.":lang==="fr"?"Cette catégorie est prête pour l'ajout de jeux.":"This category is ready for more games in the next steps.";$("gameArea").textContent="⭐ 🎮 ⭐";}
+ $("gamebox").scrollIntoView({behavior:"smooth"});
+}
+function startMemory(){
+ const symbols=["🐶","🐱","🐸","🦊","🐼","🦁","🐵","🐰"];let deck=[...symbols,...symbols].sort(()=>Math.random()-.5),first=null,lock=false,matched=0;
+ const grid=document.createElement("div");grid.className="memory-grid";$("gameArea").appendChild(grid);
+ deck.forEach((s)=>{const b=document.createElement("button");b.className="tile";b.textContent="❔";b.setAttribute("aria-label","card");b.onclick=()=>{if(lock||b.classList.contains("revealed"))return;b.textContent=s;b.classList.add("revealed");if(!first){first={b,s};return}if(first.s===s){matched+=2;first=null;if(matched===deck.length)$("gameHelp").textContent=lang==="ar"?"رائع! أكملت اللعبة!":lang==="fr"?"Bravo ! Tu as terminé !":"Amazing! You completed the game!";}else{lock=true;let old=first;first=null;setTimeout(()=>{b.textContent="❔";old.b.textContent="❔";b.classList.remove("revealed");old.b.classList.remove("revealed");lock=false},750)}};grid.appendChild(b)});
+}
+function startMath(){
+ const a=Math.floor(Math.random()*12)+1,b=Math.floor(Math.random()*12)+1,answer=a+b;
+ $("gameArea").innerHTML=`<h3 style="font-size:30px">${a} + ${b} = ?</h3><div id="answers"></div><p id="feedback" aria-live="polite"></p>`;
+ [answer,answer+1,Math.max(0,answer-1)].sort(()=>Math.random()-.5).forEach(n=>{const btn=document.createElement("button");btn.className="playbtn";btn.textContent=n;btn.onclick=()=>{$("feedback").textContent=n===answer?translations[lang].correct:translations[lang].wrong};$("answers").appendChild(btn)});
+}
+$("language").addEventListener("change",e=>{lang=e.target.value;render();$("gamebox").classList.remove("active")});
+$("search").addEventListener("input",e=>{const q=e.target.value.toLowerCase();document.querySelectorAll(".card").forEach(c=>c.style.display=c.dataset.search.includes(q)?"":"none")});
+$("closeGame").addEventListener("click",()=>{$("gamebox").classList.remove("active");window.scrollTo({top:0,behavior:"smooth"})});
+render();
+</script>
+</body>
+</html>
