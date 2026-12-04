@@ -4,96 +4,177 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PLAY WORLD - العالم كله يلعب</title>
+<title>PLAY WORLD | العالم كله يلعب</title>
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
  font-family:Arial,sans-serif;
- background:#080d1b;
- color:white;
+ background:#070d1b;
+ color:#fff;
 }
 header{
- background:#111a30;
- padding:20px;
- text-align:center;
- border-bottom:2px solid #168cff;
+ background:#101b32;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #168cff;
 }
-.logo{font-size:30px;font-weight:bold;color:#39a9ff}
-header p{color:#b9c8df}
-main{padding:20px;max-width:850px;margin:auto}
-.welcome{text-align:center;padding:25px 5px}
-h1{color:#39a9ff}
-.cards{
+.logo{
+ color:#38aaff;
+ font-size:23px;
+ font-weight:bold;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:0 8px;
+ font-size:14px;
+}
+.hero{
+ text-align:center;
+ padding:65px 15px;
+ background:radial-gradient(circle,#123b70,#080e1d 70%);
+}
+.globe{font-size:65px}
+.hero h1{
+ font-size:36px;
+ color:#42b5ff;
+}
+.hero p{color:#c5d6ed;line-height:1.9}
+.btn{
+ display:inline-block;
+ background:#087ee8;
+ color:white;
+ text-decoration:none;
+ padding:14px 28px;
+ border-radius:12px;
+ margin-top:15px;
+ font-weight:bold;
+}
+.container{
+ max-width:950px;
+ margin:auto;
+ padding:25px 16px;
+}
+h2{color:#48b5ff}
+.games{
  display:grid;
  grid-template-columns:repeat(2,1fr);
  gap:15px;
 }
 .card{
- background:#15223c;
- padding:25px 10px;
- border-radius:15px;
+ background:linear-gradient(145deg,#17294b,#10182c);
+ border:1px solid #244875;
+ border-radius:17px;
+ padding:23px 10px;
  text-align:center;
- border:1px solid #263e67;
 }
-.card span{font-size:35px}
-.card h3{color:#55b5ff}
-button{
- background:#087be8;
- color:white;
- border:0;
- padding:12px 22px;
- border-radius:9px;
- font-size:16px;
+.card .emoji{font-size:43px}
+.card h3{color:#59baff}
+.card p{color:#bdcbe0;font-size:14px}
+.wallet{
+ background:#12294a;
+ border:1px solid #2677bb;
+ border-radius:16px;
+ padding:22px;
+ text-align:center;
 }
-footer{text-align:center;color:#9ba9c1;padding:30px}
+.balance{
+ color:#50c4ff;
+ font-size:30px;
+ font-weight:bold;
+}
+footer{
+ background:#101b32;
+ text-align:center;
+ padding:25px;
+ color:#9aabc4;
+ margin-top:35px;
+}
+@media(max-width:550px){
+ header{flex-direction:column;gap:15px}
+ nav a{margin:0 5px}
+ .hero h1{font-size:27px}
+ .games{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body>
 
 <header>
  <div class="logo">🌐 PLAY WORLD</div>
- <p>العالم كله يلعب</p>
+ <nav>
+  <a href="#home">الرئيسية</a>
+  <a href="#games">الألعاب</a>
+  <a href="#wallet">المحفظة</a>
+ </nav>
 </header>
 
-<main>
- <section class="welcome">
-  <h1>مرحباً بك في عالم الألعاب!</h1>
-  <p>اكتشف الألعاب واستمتع بالتحديات مع العالم كله.</p>
-  <button onclick="alert('مرحباً بك في PLAY WORLD!')">
-   ابدأ اللعب
-  </button>
+<section class="hero" id="home">
+ <div class="globe">🌍</div>
+ <h1>العالم كله يلعب</h1>
+ <p>مرحباً بك في PLAY WORLD<br>
+ عالم الألعاب والتحديات والترفيه</p>
+ <a class="btn" href="#games">اكتشف الألعاب 🎮</a>
+</section>
+
+<main class="container">
+ <section id="games">
+  <h2>🎮 مكتبة الألعاب</h2>
+  <div class="games">
+
+   <div class="card">
+    <div class="emoji">🧠</div>
+    <h3>ألعاب الذكاء</h3>
+    <p>اختبر ذكاءك وتفكيرك</p>
+    <a class="btn" href="#coming">قريباً</a>
+   </div>
+
+   <div class="card">
+    <div class="emoji">🧩</div>
+    <h3>الألغاز</h3>
+    <p>اكتشف الحلول والأسرار</p>
+    <a class="btn" href="#coming">قريباً</a>
+   </div>
+
+   <div class="card">
+    <div class="emoji">🏆</div>
+    <h3>التحديات</h3>
+    <p>تحدى نفسك وأصدقاءك</p>
+    <a class="btn" href="#coming">قريباً</a>
+   </div>
+
+   <div class="card">
+    <div class="emoji">🎯</div>
+    <h3>ألعاب المهارة</h3>
+    <p>اختبر مهاراتك</p>
+    <a class="btn" href="#coming">قريباً</a>
+   </div>
+
+  </div>
  </section>
 
- <h2>🎮 أقسام المنصة</h2>
+ <section id="wallet" style="margin-top:35px">
+  <h2>👛 محفظتي</h2>
+  <div class="wallet">
+   <p>رصيدك التجريبي</p>
+   <div class="balance">0 نقطة</div>
+   <p>نظام نقاط تجريبي للمنصة</p>
+  </div>
+ </section>
 
- <section class="cards">
-  <div class="card">
-   <span>🎮</span>
-   <h3>الألعاب</h3>
-   <p>اكتشف ألعابنا</p>
-  </div>
-  <div class="card">
-   <span>👛</span>
-   <h3>المحفظة</h3>
-   <p>نقاط تجريبية</p>
-  </div>
-  <div class="card">
-   <span>🏆</span>
-   <h3>المسابقات</h3>
-   <p>تحديات ممتعة</p>
-  </div>
-  <div class="card">
-   <span>👤</span>
-   <h3>حسابي</h3>
-   <p>ملفي الشخصي</p>
-  </div>
+ <section id="coming" style="text-align:center;padding:25px">
+  <h2>🚀 PLAY WORLD</h2>
+  <p>نعمل على تجهيز المزيد من الألعاب الممتعة!</p>
  </section>
 </main>
 
 <footer>
- PLAY WORLD © 2026
+ <strong>PLAY WORLD</strong>
  <p>العالم كله يلعب 🌍</p>
+ <p>© 2026 PLAY WORLD</p>
 </footer>
 
 </body>
