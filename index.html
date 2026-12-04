@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,180 +6,140 @@
 <title>PLAY WORLD</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#070d1b;color:white}
-header{background:#101b32;padding:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1px solid #168cff}
-.logo{color:#38aaff;font-size:23px;font-weight:bold}
-select{padding:10px;border-radius:9px;background:#17294b;color:white;border:1px solid #38aaff}
-nav{padding:10px;text-align:center}
-nav a{color:white;text-decoration:none;margin:8px}
-.hero{text-align:center;padding:55px 15px;background:radial-gradient(circle,#123b70,#080e1d 70%)}
+:root{--bg:#070d1b;--panel:#101b32;--card:#17294b;--line:#244875;--blue:#38aaff;--text:#fff;--muted:#bdcbe0}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--panel);padding:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1px solid #168cff}
+.logo{color:var(--blue);font-size:23px;font-weight:bold}
+select,button,input{font:inherit}
+select{padding:10px;border-radius:9px;background:#17294b;color:white;border:1px solid var(--blue)}
+nav{padding:12px;text-align:center;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+nav a:hover{color:var(--blue)}
+.hero{text-align:center;padding:48px 15px;background:radial-gradient(circle,#123b70,#080e1d 70%)}
 .hero h1{color:#42b5ff;font-size:32px}
 .globe{font-size:60px}
-.btn{display:inline-block;background:#087ee8;color:white;text-decoration:none;padding:13px 24px;border-radius:10px;margin-top:12px;border:0}
-.container{max-width:950px;margin:auto;padding:20px}
+.btn,.game-btn{display:inline-block;background:#087ee8;color:white;text-decoration:none;padding:12px 20px;border-radius:10px;margin-top:10px;border:0;cursor:pointer}
+.btn:hover,.game-btn:hover{background:#1595ff}
+.container{max-width:1050px;margin:auto;padding:20px}
 h2{color:#48b5ff}
-.games{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.card{background:linear-gradient(145deg,#17294b,#10182c);border:1px solid #244875;border-radius:16px;padding:20px 10px;text-align:center}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:linear-gradient(145deg,#17294b,#10182c);border:1px solid var(--line);border-radius:16px;padding:20px 12px;text-align:center}
 .card span{font-size:40px}
 .card h3{color:#59baff}
-.card p{color:#bdcbe0;font-size:14px}
+.card p{color:var(--muted);font-size:14px;min-height:34px}
 .wallet{background:#12294a;border:1px solid #2677bb;border-radius:16px;padding:22px;text-align:center}
 .balance{color:#50c4ff;font-size:28px;font-weight:bold}
-footer{background:#101b32;text-align:center;padding:25px;color:#9aabc4;margin-top:30px}
-@media(max-width:500px){header{justify-content:center}.games{grid-template-columns:repeat(2,1fr)}}
+.section-note{color:var(--muted);line-height:1.8}
+#gameArea{display:none;margin-top:24px;background:#101b32;border:1px solid #2677bb;border-radius:18px;padding:20px}
+#gameArea h2{margin-top:0}
+.game-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.game-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.game-tools select{padding:8px}
+.play-grid{display:grid;gap:8px;max-width:480px;margin:18px auto}
+.word-grid{grid-template-columns:repeat(6,1fr)}
+.cell{background:#20385e;border:1px solid #42658f;color:white;border-radius:9px;min-height:48px;font-size:20px;font-weight:bold;cursor:pointer}
+.cell.selected{background:#087ee8;border-color:#8bcaff}
+.cell.found{background:#176b58;border-color:#49d5a8}
+.word-list{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.word-chip{background:#20385e;padding:7px 12px;border-radius:20px}
+.word-chip.done{background:#176b58;text-decoration:line-through}
+.question{background:#17294b;border-radius:12px;padding:16px;margin:12px 0;line-height:1.8}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.answer{background:#20385e;color:white;border:1px solid #42658f;padding:12px;border-radius:10px;cursor:pointer}
+.answer:hover{background:#285184}
+.answer:disabled{opacity:.8;cursor:default}
+.feedback{min-height:28px;text-align:center;font-weight:bold;margin:12px 0}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:420px;margin:18px auto}
+.memory-card{height:76px;border:1px solid #42658f;border-radius:12px;background:#20385e;color:white;font-size:28px;cursor:pointer}
+.memory-card.open,.memory-card.matched{background:#176b58}
+.sudoku-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;max-width:300px;margin:18px auto}
+.sudoku-grid input{width:100%;height:58px;text-align:center;font-size:22px;background:#20385e;color:white;border:1px solid #42658f;border-radius:8px}
+.sudoku-grid input.fixed{background:#31496b;color:#bfe3ff;font-weight:bold}
+.board{display:grid;grid-template-columns:repeat(4,1fr);max-width:300px;margin:18px auto;border:3px solid #7e9ab9}
+.chess-square{aspect-ratio:1;display:grid;place-items:center;font-size:35px}
+.chess-square:nth-child(1),.chess-square:nth-child(3),.chess-square:nth-child(6),.chess-square:nth-child(8),.chess-square:nth-child(9),.chess-square:nth-child(11),.chess-square:nth-child(14),.chess-square:nth-child(16){background:#d7e2ef;color:#18263a}
+.chess-square:nth-child(2),.chess-square:nth-child(4),.chess-square:nth-child(5),.chess-square:nth-child(7),.chess-square:nth-child(10),.chess-square:nth-child(12),.chess-square:nth-child(13),.chess-square:nth-child(15){background:#526b89;color:white}
+footer{background:var(--panel);text-align:center;padding:25px;color:#9aabc4;margin-top:30px}
+@media(max-width:520px){header{justify-content:center}.games{grid-template-columns:repeat(2,minmax(0,1fr))}.container{padding:14px}.card{padding:16px 8px}.cell{min-height:42px}.answers{grid-template-columns:1fr}.memory-card{height:65px}}
 </style>
 </head>
 <body>
-
 <header>
  <div class="logo">🌐 PLAY WORLD</div>
  <select id="language" aria-label="Choose language" onchange="changeLanguage(this.value)">
-  <option value="ar">🇹🇳 العربية</option>
-  <option value="en">🇬🇧 English</option>
-  <option value="fr">🇫🇷 Français</option>
-  <option value="es">🇪🇸 Español</option>
+  <option value="ar">🇹🇳 العربية</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option>
  </select>
 </header>
-
 <nav>
- <a href="#home" data-t="home">الرئيسية</a>
- <a href="#games" data-t="games">الألعاب</a>
- <a href="#wallet" data-t="wallet">المحفظة</a>
+ <a href="#home" data-t="home">الرئيسية</a><a href="#games" data-t="games">الألعاب</a><a href="#adultGames" data-t="adult">تحديات الكبار</a><a href="#wallet" data-t="wallet">المحفظة</a>
 </nav>
-
 <section class="hero" id="home">
- <div class="globe">🌍</div>
- <h1 data-t="title">العالم كله يلعب</h1>
+ <div class="globe">🌍</div><h1 data-t="title">العالم كله يلعب</h1>
  <p data-t="intro">مرحباً بك في PLAY WORLD<br>عالم الألعاب والتحديات والترفيه</p>
  <a class="btn" href="#games" data-t="discover">اكتشف الألعاب 🎮</a>
 </section>
-
 <main class="container">
  <section id="games">
   <h2 data-t="library">🎮 مكتبة الألعاب</h2>
   <div class="games">
-   <div class="card">
-    <span>🧠</span>
-    <h3 data-t="brain">ألعاب الذكاء</h3>
-    <p data-t="brainDesc">اختبر ذكاءك وتفكيرك</p>
-    <a class="btn" href="#coming" data-t="soon">قريباً</a>
-   </div>
-   <div class="card">
-    <span>🧩</span>
-    <h3 data-t="puzzle">الألغاز</h3>
-    <p data-t="puzzleDesc">اكتشف الحلول والأسرار</p>
-    <a class="btn" href="#coming" data-t="soon">قريباً</a>
-   </div>
-   <div class="card">
-    <span>🏆</span>
-    <h3 data-t="challenge">التحديات</h3>
-    <p data-t="challengeDesc">تحدى نفسك وأصدقاءك</p>
-    <a class="btn" href="#coming" data-t="soon">قريباً</a>
-   </div>
-   <div class="card">
-    <span>🎯</span>
-    <h3 data-t="skill">ألعاب المهارة</h3>
-    <p data-t="skillDesc">اختبر مهاراتك</p>
-    <a class="btn" href="#coming" data-t="soon">قريباً</a>
-   </div>
+   <div class="card"><span>🧠</span><h3 data-t="brain">ألعاب الذكاء</h3><p data-t="brainDesc">اختبر ذكاءك وتفكيرك</p><a class="btn" href="#adultGames" data-t="playNow">العب الآن</a></div>
+   <div class="card"><span>🧩</span><h3 data-t="puzzle">الألغاز</h3><p data-t="puzzleDesc">اكتشف الحلول والأسرار</p><a class="btn" href="#adultGames" data-t="playNow">العب الآن</a></div>
+   <div class="card"><span>🏆</span><h3 data-t="challenge">التحديات</h3><p data-t="challengeDesc">تحدى نفسك وأصدقاءك</p><a class="btn" href="#adultGames" data-t="playNow">العب الآن</a></div>
+   <div class="card"><span>🎯</span><h3 data-t="skill">ألعاب المهارة</h3><p data-t="skillDesc">اختبر مهاراتك</p><a class="btn" href="#adultGames" data-t="playNow">العب الآن</a></div>
   </div>
+ </section>
+
+ <section id="adultGames" style="margin-top:38px">
+  <h2 data-t="adultTitle">🔥 تحديات الكبار</h2>
+  <p class="section-note" data-t="adultIntro">ألعاب تفكير وتركيز ومنافسة. اختر لعبتك وابدأ التحدي!</p>
+  <div class="games">
+   <div class="card"><span>🔤</span><h3 data-t="wordGame">البحث عن الكلمات</h3><p data-t="wordDesc">اعثر على الكلمات المخفية في شبكة الحروف.</p><button class="game-btn" onclick="startGame('word')" data-t="start">ابدأ اللعب</button></div>
+   <div class="card"><span>🔢</span><h3 data-t="sudoku">سودوكو 4×4</h3><p data-t="sudokuDesc">أكمل الأرقام دون تكرار في الصف أو العمود.</p><button class="game-btn" onclick="startGame('sudoku')" data-t="start">ابدأ اللعب</button></div>
+   <div class="card"><span>💡</span><h3 data-t="logic">ألغاز المنطق</h3><p data-t="logicDesc">حل أسئلة تحتاج إلى التفكير والتحليل.</p><button class="game-btn" onclick="startGame('logic')" data-t="start">ابدأ اللعب</button></div>
+   <div class="card"><span>♟️</span><h3 data-t="chess">تحدي الشطرنج</h3><p data-t="chessDesc">اختر أفضل حركة في موقف شطرنجي.</p><button class="game-btn" onclick="startGame('chess')" data-t="start">ابدأ اللعب</button></div>
+   <div class="card"><span>🌍</span><h3 data-t="trivia">الثقافة العامة</h3><p data-t="triviaDesc">اختبر معلوماتك في مجالات متنوعة.</p><button class="game-btn" onclick="startGame('trivia')" data-t="start">ابدأ اللعب</button></div>
+   <div class="card"><span>🧠</span><h3 data-t="memory">تحدي الذاكرة</h3><p data-t="memoryDesc">اعثر على الأزواج المتطابقة بأقل عدد من المحاولات.</p><button class="game-btn" onclick="startGame('memory')" data-t="start">ابدأ اللعب</button></div>
+  </div>
+ </section>
+
+ <section id="gameArea" aria-live="polite">
+  <div class="game-top"><h2 id="gameTitle">اللعبة</h2><div class="game-tools"><label for="difficulty" data-t="level">المستوى</label><select id="difficulty" onchange="startGame(currentGame)"><option value="easy" data-t="easy">سهل</option><option value="medium" data-t="medium">متوسط</option><option value="hard" data-t="hard">صعب</option></select><button class="game-btn" onclick="closeGame()" data-t="close">إغلاق</button></div></div>
+  <div id="gameContent"></div><div id="feedback" class="feedback"></div>
  </section>
 
  <section id="wallet" style="margin-top:35px">
-  <h2 data-t="myWallet">👛 محفظتي</h2>
-  <div class="wallet">
-   <p data-t="balance">رصيدك التجريبي</p>
-   <div class="balance">0</div>
-   <p data-t="points">نقطة افتراضية</p>
-  </div>
+  <h2 data-t="myWallet">👛 محفظتي</h2><div class="wallet"><p data-t="balance">رصيدك التجريبي</p><div class="balance" id="pointsBalance">0</div><p data-t="points">نقطة افتراضية</p><p class="section-note" data-t="walletNote">النقاط للتسلية والتجربة فقط، وليست نقوداً حقيقية.</p></div>
  </section>
-
- <section id="coming" style="text-align:center;padding:25px">
-  <h2>🚀 PLAY WORLD</h2>
-  <p data-t="more">نعمل على تجهيز المزيد من الألعاب الممتعة!</p>
- </section>
+ <section id="coming" style="text-align:center;padding:25px"><h2>🚀 PLAY WORLD</h2><p data-t="more">نعمل على تجهيز المزيد من الألعاب الممتعة!</p></section>
 </main>
-
-<footer>
- <strong>PLAY WORLD</strong>
- <p data-t="slogan">العالم كله يلعب 🌍</p>
- <p>© 2026 PLAY WORLD</p>
-</footer>
+<footer><strong>PLAY WORLD</strong><p data-t="slogan">العالم كله يلعب 🌍</p><p>© 2026 PLAY WORLD</p></footer>
 
 <script>
 const translations={
- ar:{
- home:"الرئيسية",games:"الألعاب",wallet:"المحفظة",
- title:"العالم كله يلعب",
- intro:"مرحباً بك في PLAY WORLD<br>عالم الألعاب والتحديات والترفيه",
- discover:"اكتشف الألعاب 🎮",library:"🎮 مكتبة الألعاب",
- brain:"ألعاب الذكاء",brainDesc:"اختبر ذكاءك وتفكيرك",
- puzzle:"الألغاز",puzzleDesc:"اكتشف الحلول والأسرار",
- challenge:"التحديات",challengeDesc:"تحدى نفسك وأصدقاءك",
- skill:"ألعاب المهارة",skillDesc:"اختبر مهاراتك",
- soon:"قريباً",myWallet:"👛 محفظتي",
- balance:"رصيدك التجريبي",points:"نقطة افتراضية",
- more:"نعمل على تجهيز المزيد من الألعاب الممتعة!",
- slogan:"العالم كله يلعب 🌍"
- },
- en:{
- home:"Home",games:"Games",wallet:"Wallet",
- title:"The Whole World Plays",
- intro:"Welcome to PLAY WORLD<br>Games, challenges and entertainment",
- discover:"Discover Games 🎮",library:"🎮 Game Library",
- brain:"Brain Games",brainDesc:"Test your intelligence",
- puzzle:"Puzzles",puzzleDesc:"Discover solutions and mysteries",
- challenge:"Challenges",challengeDesc:"Challenge yourself and friends",
- skill:"Skill Games",skillDesc:"Test your skills",
- soon:"Coming Soon",myWallet:"👛 My Wallet",
- balance:"Your demo balance",points:"Virtual points",
- more:"We are preparing more fun games!",
- slogan:"The Whole World Plays 🌍"
- },
- fr:{
- home:"Accueil",games:"Jeux",wallet:"Portefeuille",
- title:"Le monde entier joue",
- intro:"Bienvenue sur PLAY WORLD<br>Jeux, défis et divertissement",
- discover:"Découvrir les jeux 🎮",library:"🎮 Bibliothèque de jeux",
- brain:"Jeux de réflexion",brainDesc:"Testez votre intelligence",
- puzzle:"Énigmes",puzzleDesc:"Découvrez les solutions",
- challenge:"Défis",challengeDesc:"Défiez-vous et vos amis",
- skill:"Jeux d'adresse",skillDesc:"Testez vos compétences",
- soon:"Bientôt",myWallet:"👛 Mon portefeuille",
- balance:"Votre solde démo",points:"Points virtuels",
- more:"Nous préparons plus de jeux amusants !",
- slogan:"Le monde entier joue 🌍"
- },
- es:{
- home:"Inicio",games:"Juegos",wallet:"Cartera",
- title:"Todo el mundo juega",
- intro:"Bienvenido a PLAY WORLD<br>Juegos, retos y entretenimiento",
- discover:"Descubrir juegos 🎮",library:"🎮 Biblioteca de juegos",
- brain:"Juegos mentales",brainDesc:"Pon a prueba tu inteligencia",
- puzzle:"Rompecabezas",puzzleDesc:"Descubre las soluciones",
- challenge:"Desafíos",challengeDesc:"Desafíate a ti mismo",
- skill:"Juegos de habilidad",skillDesc:"Pon a prueba tus habilidades",
- soon:"Próximamente",myWallet:"👛 Mi cartera",
- balance:"Tu saldo de prueba",points:"Puntos virtuales",
- more:"¡Preparamos más juegos divertidos!",
- slogan:"Todo el mundo juega 🌍"
- }
+ar:{home:"الرئيسية",games:"الألعاب",adult:"تحديات الكبار",wallet:"المحفظة",title:"العالم كله يلعب",intro:"مرحباً بك في PLAY WORLD<br>عالم الألعاب والتحديات والترفيه",discover:"اكتشف الألعاب 🎮",library:"🎮 مكتبة الألعاب",brain:"ألعاب الذكاء",brainDesc:"اختبر ذكاءك وتفكيرك",puzzle:"الألغاز",puzzleDesc:"اكتشف الحلول والأسرار",challenge:"التحديات",challengeDesc:"تحدى نفسك وأصدقاءك",skill:"ألعاب المهارة",skillDesc:"اختبر مهاراتك",playNow:"العب الآن",adultTitle:"🔥 تحديات الكبار",adultIntro:"ألعاب تفكير وتركيز ومنافسة. اختر لعبتك وابدأ التحدي!",wordGame:"البحث عن الكلمات",wordDesc:"اعثر على الكلمات المخفية في شبكة الحروف.",sudoku:"سودوكو 4×4",sudokuDesc:"أكمل الأرقام دون تكرار في الصف أو العمود.",logic:"ألغاز المنطق",logicDesc:"حل أسئلة تحتاج إلى التفكير والتحليل.",chess:"تحدي الشطرنج",chessDesc:"اختر أفضل حركة في موقف شطرنجي.",trivia:"الثقافة العامة",triviaDesc:"اختبر معلوماتك في مجالات متنوعة.",memory:"تحدي الذاكرة",memoryDesc:"اعثر على الأزواج المتطابقة بأقل عدد من المحاولات.",start:"ابدأ اللعب",level:"المستوى",easy:"سهل",medium:"متوسط",hard:"صعب",close:"إغلاق",myWallet:"👛 محفظتي",balance:"رصيدك التجريبي",points:"نقطة افتراضية",walletNote:"النقاط للتسلية والتجربة فقط، وليست نقوداً حقيقية.",more:"نعمل على تجهيز المزيد من الألعاب الممتعة!",slogan:"العالم كله يلعب 🌍",words:"الكلمات المطلوبة",check:"تحقق من الإجابة",reset:"إعادة اللعب",moves:"المحاولات",pairs:"الأزواج",correct:"إجابة صحيحة! ربحت",wrong:"ليست الإجابة الصحيحة، حاول مرة أخرى.",win:"أحسنت! أكملت التحدي وربحت",pointsUnit:"نقطة",selectCells:"اضغط حروف الكلمة بالترتيب. الكلمات:",sudokuHelp:"أدخل الأرقام من 1 إلى 4 في الخانات الفارغة، ثم اضغط تحقق.",sudokuWin:"ممتاز! حللت السودوكو بشكل صحيح وربحت",sudokuWrong:"هناك أرقام غير صحيحة أو خانات فارغة.",logicQuestion:"ما العدد التالي في السلسلة: 2، 4، 8، 16، ؟",logicChoices:["18","24","32","30"],logicAnswer:2,chessQuestion:"في هذا اللغز التدريبي المبسط، ما القطعة التي تتحرك قطرياً؟",chessChoices:["القلعة","الفيل","الحصان","الملك"],chessAnswer:1,triviaQ:["ما أكبر كوكب في المجموعة الشمسية؟","ما عاصمة اليابان؟","كم عدد أضلاع الشكل السداسي؟"],triviaA:[["الأرض","المشتري","المريخ","الزهرة"],["طوكيو","سيول","بكين","بانكوك"],["خمسة","ستة","سبعة","ثمانية"]],triviaCorrect:[1,0,1],done:"انتهى التحدي! ربحت",found:"أحسنت! وجدت الكلمة.",notFound:"هذه ليست كلمة مطلوبة أو لم تختر الحروف بالترتيب.",memoryDone:"رائع! وجدت كل الأزواج وربحت",memoryTry:"اقلب بطاقتين للعثور على زوج متطابق.",best:"أفضل نتيجة",score:"النقاط",playAgain:"العب مرة أخرى"},
+en:{home:"Home",games:"Games",adult:"Advanced Challenges",wallet:"Wallet",title:"The Whole World Plays",intro:"Welcome to PLAY WORLD<br>Games, challenges and entertainment",discover:"Discover Games 🎮",library:"🎮 Game Library",brain:"Brain Games",brainDesc:"Test your intelligence",puzzle:"Puzzles",puzzleDesc:"Discover solutions and mysteries",challenge:"Challenges",challengeDesc:"Challenge yourself and friends",skill:"Skill Games",skillDesc:"Test your skills",playNow:"Play now",adultTitle:"🔥 Advanced Challenges",adultIntro:"Games for thinking, focus and competition. Choose a game!",wordGame:"Word Search",wordDesc:"Find hidden words in the letter grid.",sudoku:"4×4 Sudoku",sudokuDesc:"Complete the numbers without repeats in rows or columns.",logic:"Logic Puzzles",logicDesc:"Solve questions that need reasoning.",chess:"Chess Challenge",chessDesc:"Choose the best move in a chess situation.",trivia:"General Knowledge",triviaDesc:"Test your knowledge in different topics.",memory:"Memory Challenge",memoryDesc:"Find matching pairs in as few moves as possible.",start:"Start game",level:"Level",easy:"Easy",medium:"Medium",hard:"Hard",close:"Close",myWallet:"👛 My Wallet",balance:"Your demo balance",points:"Virtual points",walletNote:"Points are for fun only and have no cash value.",more:"We are preparing more fun games!",slogan:"The Whole World Plays 🌍",words:"Words to find",check:"Check answer",reset:"Play again",moves:"Moves",pairs:"Pairs",correct:"Correct! You earned",wrong:"Not quite. Try again.",win:"Great job! Challenge completed. You earned",pointsUnit:"points",selectCells:"Tap the letters in order. Words:",sudokuHelp:"Enter numbers 1–4 in empty cells, then check.",sudokuWin:"Excellent! Sudoku solved. You earned",sudokuWrong:"Some numbers are incorrect or cells are empty.",logicQuestion:"What comes next: 2, 4, 8, 16, ?",logicChoices:["18","24","32","30"],logicAnswer:2,chessQuestion:"In this simple training quiz, which piece moves diagonally?",chessChoices:["Rook","Bishop","Knight","King"],chessAnswer:1,triviaQ:["What is the largest planet in our solar system?","What is the capital of Japan?","How many sides does a hexagon have?"],triviaA:[["Earth","Jupiter","Mars","Venus"],["Tokyo","Seoul","Beijing","Bangkok"],["Five","Six","Seven","Eight"]],triviaCorrect:[1,0,1],done:"Challenge complete! You earned",found:"Well done! Word found.",notFound:"That is not a target word, or the letters are out of order.",memoryDone:"Great! All pairs found. You earned",memoryTry:"Flip two cards to find a matching pair.",best:"Best score",score:"Points",playAgain:"Play again"},
+fr:{home:"Accueil",games:"Jeux",adult:"Défis avancés",wallet:"Portefeuille",title:"Le monde entier joue",intro:"Bienvenue sur PLAY WORLD<br>Jeux, défis et divertissement",discover:"Découvrir les jeux 🎮",library:"🎮 Bibliothèque de jeux",brain:"Jeux de réflexion",brainDesc:"Testez votre intelligence",puzzle:"Énigmes",puzzleDesc:"Découvrez les solutions",challenge:"Défis",challengeDesc:"Défiez-vous et vos amis",skill:"Jeux d'adresse",skillDesc:"Testez vos compétences",playNow:"Jouer",adultTitle:"🔥 Défis avancés",adultIntro:"Des jeux de réflexion, de concentration et de compétition.",wordGame:"Recherche de mots",wordDesc:"Trouvez les mots cachés dans la grille.",sudoku:"Sudoku 4×4",sudokuDesc:"Complétez les chiffres sans répétition.",logic:"Logique",logicDesc:"Résolvez des questions de raisonnement.",chess:"Défi d'échecs",chessDesc:"Choisissez la meilleure réponse.",trivia:"Culture générale",triviaDesc:"Testez vos connaissances.",memory:"Défi mémoire",memoryDesc:"Trouvez les paires identiques.",start:"Jouer",level:"Niveau",easy:"Facile",medium:"Moyen",hard:"Difficile",close:"Fermer",myWallet:"👛 Mon portefeuille",balance:"Votre solde démo",points:"Points virtuels",walletNote:"Les points sont fictifs et sans valeur monétaire.",more:"Nous préparons plus de jeux amusants !",slogan:"Le monde entier joue 🌍",words:"Mots à trouver",check:"Vérifier",reset:"Rejouer",moves:"Essais",pairs:"Paires",correct:"Correct ! Vous gagnez",wrong:"Essayez encore.",win:"Bravo ! Défi terminé. Vous gagnez",pointsUnit:"points",selectCells:"Touchez les lettres dans l'ordre. Mots :",sudokuHelp:"Entrez les chiffres 1 à 4, puis vérifiez.",sudokuWin:"Excellent ! Sudoku résolu. Vous gagnez",sudokuWrong:"Des chiffres sont incorrects ou manquants.",logicQuestion:"Quel nombre suit : 2, 4, 8, 16, ?",logicChoices:["18","24","32","30"],logicAnswer:2,chessQuestion:"Dans ce quiz, quelle pièce se déplace en diagonale ?",chessChoices:["Tour","Fou","Cavalier","Roi"],chessAnswer:1,triviaQ:["Quelle est la plus grande planète ?","Quelle est la capitale du Japon ?","Combien de côtés a un hexagone ?"],triviaA:[["Terre","Jupiter","Mars","Vénus"],["Tokyo","Séoul","Pékin","Bangkok"],["Cinq","Six","Sept","Huit"]],triviaCorrect:[1,0,1],done:"Défi terminé ! Vous gagnez",found:"Bravo ! Mot trouvé.",notFound:"Ce mot n'est pas demandé ou les lettres sont dans le mauvais ordre.",memoryDone:"Bravo ! Toutes les paires trouvées.",memoryTry:"Retournez deux cartes pour trouver une paire.",best:"Meilleur score",score:"Points",playAgain:"Rejouer"},
+es:{home:"Inicio",games:"Juegos",adult:"Retos avanzados",wallet:"Cartera",title:"Todo el mundo juega",intro:"Bienvenido a PLAY WORLD<br>Juegos, retos y entretenimiento",discover:"Descubrir juegos 🎮",library:"🎮 Biblioteca de juegos",brain:"Juegos mentales",brainDesc:"Pon a prueba tu inteligencia",puzzle:"Rompecabezas",puzzleDesc:"Descubre las soluciones",challenge:"Desafíos",challengeDesc:"Desafíate a ti mismo",skill:"Juegos de habilidad",skillDesc:"Pon a prueba tus habilidades",playNow:"Jugar ahora",adultTitle:"🔥 Retos avanzados",adultIntro:"Juegos de pensamiento, concentración y competición.",wordGame:"Buscar palabras",wordDesc:"Encuentra palabras ocultas en la cuadrícula.",sudoku:"Sudoku 4×4",sudokuDesc:"Completa los números sin repetirlos.",logic:"Retos de lógica",logicDesc:"Resuelve preguntas de razonamiento.",chess:"Reto de ajedrez",chessDesc:"Elige la mejor respuesta.",trivia:"Cultura general",triviaDesc:"Pon a prueba tus conocimientos.",memory:"Reto de memoria",memoryDesc:"Encuentra las parejas iguales.",start:"Empezar",level:"Nivel",easy:"Fácil",medium:"Medio",hard:"Difícil",close:"Cerrar",myWallet:"👛 Mi cartera",balance:"Tu saldo de prueba",points:"Puntos virtuales",walletNote:"Los puntos son solo de prueba y no tienen valor monetario.",more:"¡Preparamos más juegos divertidos!",slogan:"Todo el mundo juega 🌍",words:"Palabras",check:"Comprobar",reset:"Volver a jugar",moves:"Intentos",pairs:"Parejas",correct:"¡Correcto! Ganaste",wrong:"Inténtalo de nuevo.",win:"¡Muy bien! Reto completado. Ganaste",pointsUnit:"puntos",selectCells:"Pulsa las letras en orden. Palabras:",sudokuHelp:"Introduce números del 1 al 4 y comprueba.",sudokuWin:"¡Excelente! Sudoku resuelto. Ganaste",sudokuWrong:"Hay números incorrectos o casillas vacías.",logicQuestion:"¿Qué número sigue: 2, 4, 8, 16, ?",logicChoices:["18","24","32","30"],logicAnswer:2,chessQuestion:"En este cuestionario, ¿qué pieza se mueve en diagonal?",chessChoices:["Torre","Alfil","Caballo","Rey"],chessAnswer:1,triviaQ:["¿Cuál es el planeta más grande?","¿Cuál es la capital de Japón?","¿Cuántos lados tiene un hexágono?"],triviaA:[["Tierra","Júpiter","Marte","Venus"],["Tokio","Seúl","Pekín","Bangkok"],["Cinco","Seis","Siete","Ocho"]],triviaCorrect:[1,0,1],done:"¡Reto terminado! Ganaste",found:"¡Bien! Palabra encontrada.",notFound:"Esa palabra no está en la lista o el orden es incorrecto.",memoryDone:"¡Genial! Encontraste todas las parejas.",memoryTry:"Voltea dos cartas para encontrar una pareja.",best:"Mejor puntuación",score:"Puntos",playAgain:"Jugar de nuevo"}
 };
-
-function changeLanguage(lang){
- const t=translations[lang]||translations.ar;
- document.documentElement.lang=lang;
- document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- document.querySelectorAll("[data-t]").forEach(el=>{
-  const key=el.getAttribute("data-t");
-  if(t[key]!==undefined)el.innerHTML=t[key];
- });
- document.getElementById("language").value=lang;
- try{localStorage.setItem("playWorldLanguage",lang)}catch(e){}
-}
-let saved="ar";
-try{saved=localStorage.getItem("playWorldLanguage")||"ar"}catch(e){}
-changeLanguage(saved);
+let lang="ar",currentGame="",awarded=false;
+function T(k){return (translations[lang]&&translations[lang][k])||translations.ar[k]||k}
+function changeLanguage(l){lang=translations[l]?l:"ar";document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-t]").forEach(el=>{let k=el.dataset.t;if(translations[lang][k]!==undefined)el.innerHTML=translations[lang][k]});document.getElementById("language").value=lang;try{localStorage.setItem("playWorldLanguage",lang)}catch(e){}if(currentGame)startGame(currentGame)}
+try{lang=localStorage.getItem("playWorldLanguage")||"ar"}catch(e){}changeLanguage(lang);
+function getPoints(){try{return Number(localStorage.getItem("playWorldPoints")||0)}catch(e){return 0}}
+function setPoints(n){try{localStorage.setItem("playWorldPoints",String(n))}catch(e){}document.getElementById("pointsBalance").textContent=n}
+function award(n){if(awarded)return;awarded=true;setPoints(getPoints()+n);document.getElementById("feedback").textContent=T("win")+" "+n+" "+T("pointsUnit")+"!";saveBest(n)}
+function saveBest(n){try{let k="playWorldBest_"+currentGame,old=Number(localStorage.getItem(k)||0);if(n>old)localStorage.setItem(k,String(n))}catch(e){}}
+function startGame(id){currentGame=id;awarded=false;document.getElementById("gameArea").style.display="block";document.getElementById("feedback").textContent="";document.getElementById("gameTitle").textContent=T(({word:"wordGame",sudoku:"sudoku",logic:"logic",chess:"chess",trivia:"trivia",memory:"memory"})[id]);let d=document.getElementById("difficulty").value;({word:wordGame,sudoku:sudokuGame,logic:quizGame,chess:chessGame,trivia:triviaGame,memory:memoryGame})[id](d);document.getElementById("gameArea").scrollIntoView({behavior:"smooth",block:"start"})}
+function closeGame(){document.getElementById("gameArea").style.display="none";currentGame=""}
+function feedback(s){document.getElementById("feedback").textContent=s}
+const wordSets={easy:[["قمر","شمس"],["ق م ر ش م س".split(" "),["قمر","شمس"]]],medium:[["كتاب","نجم","بحر"],["ك ت ا ب ن ج م ب ح ر".split(" "),["كتاب","نجم","بحر"]]],hard:[["مدرسة","حديقة","نجوم"],["م د ر س ة ح د ي ق ة ن ج و م".split(" "),["مدرسة","حديقة","نجوم"]]]};
+function wordGame(d){let sets={easy:{words:["قمر","شمس"],grid:["ق","م","ر","س","ش","م","س","ن","ب","ت","ا","ر","ك","ل","و","ي","ف","ج","ح","د","ه","ز","ط","ق","م","ن","س","ب","ر","و","ت","ا","ل","ك","ي","ف"]},medium:{words:["كتاب","نجم","بحر"],grid:["ك","ت","ا","ب","ن","ج","م","ر","ب","ح","ر","س","م","ل","و","ي","ف","ج","ح","د","ه","ز","ط","ق","م","ن","س","ب","ر","و","ت","ا","ل","ك","ي","ف"]},hard:{words:["مدرسة","حديقة","نجوم"],grid:["م","د","ر","س","ة","ح","د","ي","ق","ة","ن","ج","و","م","ا","ب","ت","ث","خ","ذ","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","ه","و","ي"]}};let data=sets[d],selected=[],found=[];let content=document.getElementById("gameContent");content.innerHTML=`<p>${T("selectCells")}</p><div class="word-list" id="wordList"></div><div class="play-grid word-grid" id="wordGrid"></div><p class="section-note">${T("wordDesc")}</p><button class="game-btn" onclick="startGame('word')">${T("reset")}</button>`;function draw(){document.getElementById("wordList").innerHTML=data.words.map(w=>`<span class="word-chip ${found.includes(w)?"done":""}">${w}</span>`).join("");document.getElementById("wordGrid").innerHTML=data.grid.map((c,i)=>`<button class="cell ${selected.includes(i)?"selected":""}" onclick="pickWordCell(${i})">${c}</button>`).join("")}window.pickWordCell=i=>{if(selected.includes(i))return;selected.push(i);let s=selected.map(x=>data.grid[x]).join("");let match=data.words.find(w=>w===s);if(match&&!found.includes(match)){found.push(match);selected=[];draw();feedback(T("found"));if(found.length===data.words.length)award(d==="easy"?10:d==="medium"?20:30)}else if(!data.words.some(w=>w.startsWith(s))){selected=[];feedback(T("notFound")) ;draw()}else draw()};draw()}
+function sudokuGame(d){let puzzles={easy:{p:[1,0,0,4,0,4,1,0,2,0,0,3,0,3,2,0],s:[1,2,3,4,3,4,1,2,2,1,4,3,4,3,2,1]},medium:{p:[0,2,0,4,3,0,1,0,0,1,0,3,4,0,2,0],s:[1,2,3,4,3,4,1,2,2,1,4,3,4,3,2,1]},hard:{p:[0,0,0,4,0,4,0,0,0,0,4,0,4,0,0,0],s:[1,2,3,4,3,4,1,2,2,1,4,3,4,3,2,1]}};let q=puzzles[d],c=document.getElementById("gameContent");c.innerHTML=`<p>${T("sudokuHelp")}</p><div class="sudoku-grid" id="sudokuGrid"></div><button class="game-btn" onclick="checkSudoku()">${T("check")}</button> <button class="game-btn" onclick="startGame('sudoku')">${T("reset")}</button>`;document.getElementById("sudokuGrid").innerHTML=q.p.map((v,i)=>`<input inputmode="numeric" maxlength="1" id="s${i}" ${v?`value="${v}" readonly class="fixed"`:""} aria-label="cell ${i+1}">`).join("");window.checkSudoku=()=>{let ok=q.s.every((v,i)=>Number(document.getElementById("s"+i).value)===v);if(ok)award(d==="easy"?10:d==="medium"?20:30);else feedback(T("sudokuWrong"))}}
+function quizGame(d){let c=document.getElementById("gameContent");let choices=T("logicChoices");c.innerHTML=`<div class="question">${T("logicQuestion")}</div><div class="answers">${choices.map((x,i)=>`<button class="answer" onclick="logicAnswer(${i})">${x}</button>`).join("")}</div>`;window.logicAnswer=i=>{if(i===T("logicAnswer")){award(d==="easy"?10:d==="medium"?20:30)}else feedback(T("wrong"))}}
+function chessGame(d){let c=document.getElementById("gameContent");c.innerHTML=`<p>${T("chessQuestion")}</p><div class="board">${["♜","♞","♝","♛","♚","♝","♞","♜","♟","♟","♟","♟","♙","♙","♙","♙"].map(x=>`<div class="chess-square">${x}</div>`).join("")}</div><div class="answers">${T("chessChoices").map((x,i)=>`<button class="answer" onclick="chessAnswer(${i})">${x}</button>`).join("")}</div>`;window.chessAnswer=i=>{if(i===T("chessAnswer"))award(d==="easy"?10:d==="medium"?20:30);else feedback(T("wrong"))}}
+function triviaGame(d){let c=document.getElementById("gameContent"),q=T("triviaQ"),a=T("triviaA"),correct=T("triviaCorrect"),index=0,score=0;function draw(){if(index>=q.length){award(score);return}c.innerHTML=`<div class="question">${index+1}/${q.length} — ${q[index]}</div><div class="answers">${a[index].map((x,i)=>`<button class="answer" onclick="triviaPick(${i})">${x}</button>`).join("")}</div>`}window.triviaPick=i=>{if(i===correct[index]){score+=d==="easy"?10:d==="medium"?20:30;feedback(T("correct")+"!")}else feedback(T("wrong"));index++;setTimeout(draw,450)};draw()}
+function memoryGame(d){let count=d==="easy"?6:d==="medium"?8:10,icons=["🍎","🚀","🎲","🌟","🎧","⚽","🍀","🎯","🧩","🌈"].slice(0,count),deck=[...icons,...icons].sort(()=>Math.random()-.5),open=[],matched=[],moves=0,c=document.getElementById("gameContent");function draw(){c.innerHTML=`<p>${T("memoryTry")} — ${T("moves")}: ${moves} | ${T("pairs")}: ${matched.length/2}/${count}</p><div class="memory-grid">${deck.map((v,i)=>`<button class="memory-card ${open.includes(i)||matched.includes(i)?"open":""} ${matched.includes(i)?"matched":""}" onclick="flipMemory(${i})">${open.includes(i)||matched.includes(i)?v:"❔"}</button>`).join("")}</div><button class="game-btn" onclick="startGame('memory')">${T("reset")}</button>`}window.flipMemory=i=>{if(open.length===2||open.includes(i)||matched.includes(i))return;open.push(i);if(open.length===2){moves++;draw();if(deck[open[0]]===deck[open[1]]){matched.push(...open);open=[];draw();if(matched.length===deck.length)award(Math.max(10,count*10-Math.max(0,moves-count)*2))}else setTimeout(()=>{open=[];draw()},750)}else draw()};draw()}
+setPoints(getPoints());
 </script>
 </body>
 </html>
