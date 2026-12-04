@@ -4,178 +4,183 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PLAY WORLD | العالم كله يلعب</title>
+<title>PLAY WORLD</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#070d1b;
- color:#fff;
-}
-header{
- background:#101b32;
- padding:18px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #168cff;
-}
-.logo{
- color:#38aaff;
- font-size:23px;
- font-weight:bold;
-}
-nav a{
- color:white;
- text-decoration:none;
- margin:0 8px;
- font-size:14px;
-}
-.hero{
- text-align:center;
- padding:65px 15px;
- background:radial-gradient(circle,#123b70,#080e1d 70%);
-}
-.globe{font-size:65px}
-.hero h1{
- font-size:36px;
- color:#42b5ff;
-}
-.hero p{color:#c5d6ed;line-height:1.9}
-.btn{
- display:inline-block;
- background:#087ee8;
- color:white;
- text-decoration:none;
- padding:14px 28px;
- border-radius:12px;
- margin-top:15px;
- font-weight:bold;
-}
-.container{
- max-width:950px;
- margin:auto;
- padding:25px 16px;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#070d1b;color:white}
+header{background:#101b32;padding:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1px solid #168cff}
+.logo{color:#38aaff;font-size:23px;font-weight:bold}
+select{padding:10px;border-radius:9px;background:#17294b;color:white;border:1px solid #38aaff}
+nav{padding:10px;text-align:center}
+nav a{color:white;text-decoration:none;margin:8px}
+.hero{text-align:center;padding:55px 15px;background:radial-gradient(circle,#123b70,#080e1d 70%)}
+.hero h1{color:#42b5ff;font-size:32px}
+.globe{font-size:60px}
+.btn{display:inline-block;background:#087ee8;color:white;text-decoration:none;padding:13px 24px;border-radius:10px;margin-top:12px;border:0}
+.container{max-width:950px;margin:auto;padding:20px}
 h2{color:#48b5ff}
-.games{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:15px;
-}
-.card{
- background:linear-gradient(145deg,#17294b,#10182c);
- border:1px solid #244875;
- border-radius:17px;
- padding:23px 10px;
- text-align:center;
-}
-.card .emoji{font-size:43px}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:linear-gradient(145deg,#17294b,#10182c);border:1px solid #244875;border-radius:16px;padding:20px 10px;text-align:center}
+.card span{font-size:40px}
 .card h3{color:#59baff}
 .card p{color:#bdcbe0;font-size:14px}
-.wallet{
- background:#12294a;
- border:1px solid #2677bb;
- border-radius:16px;
- padding:22px;
- text-align:center;
-}
-.balance{
- color:#50c4ff;
- font-size:30px;
- font-weight:bold;
-}
-footer{
- background:#101b32;
- text-align:center;
- padding:25px;
- color:#9aabc4;
- margin-top:35px;
-}
-@media(max-width:550px){
- header{flex-direction:column;gap:15px}
- nav a{margin:0 5px}
- .hero h1{font-size:27px}
- .games{grid-template-columns:repeat(2,1fr)}
-}
+.wallet{background:#12294a;border:1px solid #2677bb;border-radius:16px;padding:22px;text-align:center}
+.balance{color:#50c4ff;font-size:28px;font-weight:bold}
+footer{background:#101b32;text-align:center;padding:25px;color:#9aabc4;margin-top:30px}
+@media(max-width:500px){header{justify-content:center}.games{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 
 <header>
  <div class="logo">🌐 PLAY WORLD</div>
- <nav>
-  <a href="#home">الرئيسية</a>
-  <a href="#games">الألعاب</a>
-  <a href="#wallet">المحفظة</a>
- </nav>
+ <select id="language" aria-label="Choose language" onchange="changeLanguage(this.value)">
+  <option value="ar">🇹🇳 العربية</option>
+  <option value="en">🇬🇧 English</option>
+  <option value="fr">🇫🇷 Français</option>
+  <option value="es">🇪🇸 Español</option>
+ </select>
 </header>
+
+<nav>
+ <a href="#home" data-t="home">الرئيسية</a>
+ <a href="#games" data-t="games">الألعاب</a>
+ <a href="#wallet" data-t="wallet">المحفظة</a>
+</nav>
 
 <section class="hero" id="home">
  <div class="globe">🌍</div>
- <h1>العالم كله يلعب</h1>
- <p>مرحباً بك في PLAY WORLD<br>
- عالم الألعاب والتحديات والترفيه</p>
- <a class="btn" href="#games">اكتشف الألعاب 🎮</a>
+ <h1 data-t="title">العالم كله يلعب</h1>
+ <p data-t="intro">مرحباً بك في PLAY WORLD<br>عالم الألعاب والتحديات والترفيه</p>
+ <a class="btn" href="#games" data-t="discover">اكتشف الألعاب 🎮</a>
 </section>
 
 <main class="container">
  <section id="games">
-  <h2>🎮 مكتبة الألعاب</h2>
+  <h2 data-t="library">🎮 مكتبة الألعاب</h2>
   <div class="games">
-
    <div class="card">
-    <div class="emoji">🧠</div>
-    <h3>ألعاب الذكاء</h3>
-    <p>اختبر ذكاءك وتفكيرك</p>
-    <a class="btn" href="#coming">قريباً</a>
+    <span>🧠</span>
+    <h3 data-t="brain">ألعاب الذكاء</h3>
+    <p data-t="brainDesc">اختبر ذكاءك وتفكيرك</p>
+    <a class="btn" href="#coming" data-t="soon">قريباً</a>
    </div>
-
    <div class="card">
-    <div class="emoji">🧩</div>
-    <h3>الألغاز</h3>
-    <p>اكتشف الحلول والأسرار</p>
-    <a class="btn" href="#coming">قريباً</a>
+    <span>🧩</span>
+    <h3 data-t="puzzle">الألغاز</h3>
+    <p data-t="puzzleDesc">اكتشف الحلول والأسرار</p>
+    <a class="btn" href="#coming" data-t="soon">قريباً</a>
    </div>
-
    <div class="card">
-    <div class="emoji">🏆</div>
-    <h3>التحديات</h3>
-    <p>تحدى نفسك وأصدقاءك</p>
-    <a class="btn" href="#coming">قريباً</a>
+    <span>🏆</span>
+    <h3 data-t="challenge">التحديات</h3>
+    <p data-t="challengeDesc">تحدى نفسك وأصدقاءك</p>
+    <a class="btn" href="#coming" data-t="soon">قريباً</a>
    </div>
-
    <div class="card">
-    <div class="emoji">🎯</div>
-    <h3>ألعاب المهارة</h3>
-    <p>اختبر مهاراتك</p>
-    <a class="btn" href="#coming">قريباً</a>
+    <span>🎯</span>
+    <h3 data-t="skill">ألعاب المهارة</h3>
+    <p data-t="skillDesc">اختبر مهاراتك</p>
+    <a class="btn" href="#coming" data-t="soon">قريباً</a>
    </div>
-
   </div>
  </section>
 
  <section id="wallet" style="margin-top:35px">
-  <h2>👛 محفظتي</h2>
+  <h2 data-t="myWallet">👛 محفظتي</h2>
   <div class="wallet">
-   <p>رصيدك التجريبي</p>
-   <div class="balance">0 نقطة</div>
-   <p>نظام نقاط تجريبي للمنصة</p>
+   <p data-t="balance">رصيدك التجريبي</p>
+   <div class="balance">0</div>
+   <p data-t="points">نقطة افتراضية</p>
   </div>
  </section>
 
  <section id="coming" style="text-align:center;padding:25px">
   <h2>🚀 PLAY WORLD</h2>
-  <p>نعمل على تجهيز المزيد من الألعاب الممتعة!</p>
+  <p data-t="more">نعمل على تجهيز المزيد من الألعاب الممتعة!</p>
  </section>
 </main>
 
 <footer>
  <strong>PLAY WORLD</strong>
- <p>العالم كله يلعب 🌍</p>
+ <p data-t="slogan">العالم كله يلعب 🌍</p>
  <p>© 2026 PLAY WORLD</p>
 </footer>
 
+<script>
+const translations={
+ ar:{
+ home:"الرئيسية",games:"الألعاب",wallet:"المحفظة",
+ title:"العالم كله يلعب",
+ intro:"مرحباً بك في PLAY WORLD<br>عالم الألعاب والتحديات والترفيه",
+ discover:"اكتشف الألعاب 🎮",library:"🎮 مكتبة الألعاب",
+ brain:"ألعاب الذكاء",brainDesc:"اختبر ذكاءك وتفكيرك",
+ puzzle:"الألغاز",puzzleDesc:"اكتشف الحلول والأسرار",
+ challenge:"التحديات",challengeDesc:"تحدى نفسك وأصدقاءك",
+ skill:"ألعاب المهارة",skillDesc:"اختبر مهاراتك",
+ soon:"قريباً",myWallet:"👛 محفظتي",
+ balance:"رصيدك التجريبي",points:"نقطة افتراضية",
+ more:"نعمل على تجهيز المزيد من الألعاب الممتعة!",
+ slogan:"العالم كله يلعب 🌍"
+ },
+ en:{
+ home:"Home",games:"Games",wallet:"Wallet",
+ title:"The Whole World Plays",
+ intro:"Welcome to PLAY WORLD<br>Games, challenges and entertainment",
+ discover:"Discover Games 🎮",library:"🎮 Game Library",
+ brain:"Brain Games",brainDesc:"Test your intelligence",
+ puzzle:"Puzzles",puzzleDesc:"Discover solutions and mysteries",
+ challenge:"Challenges",challengeDesc:"Challenge yourself and friends",
+ skill:"Skill Games",skillDesc:"Test your skills",
+ soon:"Coming Soon",myWallet:"👛 My Wallet",
+ balance:"Your demo balance",points:"Virtual points",
+ more:"We are preparing more fun games!",
+ slogan:"The Whole World Plays 🌍"
+ },
+ fr:{
+ home:"Accueil",games:"Jeux",wallet:"Portefeuille",
+ title:"Le monde entier joue",
+ intro:"Bienvenue sur PLAY WORLD<br>Jeux, défis et divertissement",
+ discover:"Découvrir les jeux 🎮",library:"🎮 Bibliothèque de jeux",
+ brain:"Jeux de réflexion",brainDesc:"Testez votre intelligence",
+ puzzle:"Énigmes",puzzleDesc:"Découvrez les solutions",
+ challenge:"Défis",challengeDesc:"Défiez-vous et vos amis",
+ skill:"Jeux d'adresse",skillDesc:"Testez vos compétences",
+ soon:"Bientôt",myWallet:"👛 Mon portefeuille",
+ balance:"Votre solde démo",points:"Points virtuels",
+ more:"Nous préparons plus de jeux amusants !",
+ slogan:"Le monde entier joue 🌍"
+ },
+ es:{
+ home:"Inicio",games:"Juegos",wallet:"Cartera",
+ title:"Todo el mundo juega",
+ intro:"Bienvenido a PLAY WORLD<br>Juegos, retos y entretenimiento",
+ discover:"Descubrir juegos 🎮",library:"🎮 Biblioteca de juegos",
+ brain:"Juegos mentales",brainDesc:"Pon a prueba tu inteligencia",
+ puzzle:"Rompecabezas",puzzleDesc:"Descubre las soluciones",
+ challenge:"Desafíos",challengeDesc:"Desafíate a ti mismo",
+ skill:"Juegos de habilidad",skillDesc:"Pon a prueba tus habilidades",
+ soon:"Próximamente",myWallet:"👛 Mi cartera",
+ balance:"Tu saldo de prueba",points:"Puntos virtuales",
+ more:"¡Preparamos más juegos divertidos!",
+ slogan:"Todo el mundo juega 🌍"
+ }
+};
+
+function changeLanguage(lang){
+ const t=translations[lang]||translations.ar;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-t]").forEach(el=>{
+  const key=el.getAttribute("data-t");
+  if(t[key]!==undefined)el.innerHTML=t[key];
+ });
+ document.getElementById("language").value=lang;
+ try{localStorage.setItem("playWorldLanguage",lang)}catch(e){}
+}
+let saved="ar";
+try{saved=localStorage.getItem("playWorldLanguage")||"ar"}catch(e){}
+changeLanguage(saved);
+</script>
 </body>
 </html>
